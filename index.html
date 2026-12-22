@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Plantitas - Control de Riego</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>🌿 Control de Riego</h1>
+    <p id="resumen-hoy">Cargando el estado de tus plantas...</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Aquí se cargan automáticamente las tarjetas de cada planta -->
+    <div id="lista-plantas" class="lista-plantas"></div>
+
+    <!-- Sección de acciones rápidas para tu cliente -->
+    <section class="acciones-extra">
+      <h2>Opciones rápidas</h2>
+      <button id="btn-whatsapp" class="btn-accion btn-whatsapp">
+        📱 Avisar por WhatsApp qué regué hoy
+      </button>
+      <button id="btn-calendario" class="btn-accion btn-calendario">
+        ⏰ Agregar recordatorio a mi celular
+      </button>
+      <button id="btn-toggle-form" class="btn-accion btn-agregar">
+        ➕ Agregar otra planta
+      </button>
+    </section>
+
+    <!-- Formulario oculto por defecto para no saturar la pantalla -->
+    <form id="form-planta" class="formulario oculto">
+      <h3>Nueva Planta</h3>
+      <label for="nombre">Nombre y lugar:</label>
+      <input type="text" id="nombre" placeholder="Ej. Rosales (patio)" required>
+
+      <label for="dias">¿Cada cuántos días se riega?</label>
+      <input type="number" id="dias" min="1" max="30" value="3" required>
+
+      <label for="notas">Indicación sencilla (opcional):</label>
+      <input type="text" id="notas" placeholder="Ej. Un vaso de agua en la tierra">
+
+      <div class="botones-form">
+        <button type="submit" class="btn-guardar">Guardar planta</button>
+        <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="interacciones.js"></script>
+</body>
+</html>
